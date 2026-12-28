@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Record SAMPLE-0001 (voltage=42 V, threshold=60 V, status=open) passes schema, unit, and range checks with zero errors.","Record SAMPLE-0001 passed all checks; unit mapped to V and validation_result recorded as PASS.",Pass,"working-output.csv row 2 (SAMPLE-0001)"
+T02,Missing or empty input,"Record SAMPLE-SYN-001 (voltage blank) preserves the empty field without silent replacement and flags ERR_MISSING_VALUE.","Blank value preserved as empty string in output; flagged as FAIL: ERR_MISSING_VALUE.",Pass,"working-output.csv row 26 (SAMPLE-SYN-001)"
+T03,Constraint violation,"Record SAMPLE-SYN-002 (temperature=250 °C, exceeding 125.0 °C max limit) is caught and flagged with ERR_OUT_OF_RANGE.","Hardware ceiling breach detected; flagged as FAIL: ERR_OUT_OF_RANGE (250.0 °C).",Pass,"working-output.csv row 27 (SAMPLE-SYN-002)"
